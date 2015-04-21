@@ -22,7 +22,7 @@ Ignorando que hemos declarado jUnit 4 en nuestros build.gradle
 Por ahora la solucion que me ha sido efectiva es modificar el archivo .iml de nuestro proyecto de manera que la linea que define la dependencia en la libreria jUnit preceda a la declaracion de dependencia al JDK heredado.
 
 Es decir, cambiar de algo como esto:
-
+```xml
 <orderEntry type="jdk" jdkName="1.8" jdkType="JavaSDK" />
 <orderEntry type="sourceFolder" forTests="false" />
 <orderEntry type="module" module-name="fermat-pip-api" exported="" />
@@ -31,7 +31,6 @@ Es decir, cambiar de algo como esto:
 ```
 
 A esto:
-
 ```xml
 <orderEntry type="library" exported="" scope="TEST" name="junit-4.11" level="project" />
 <orderEntry type="jdk" jdkName="1.8" jdkType="JavaSDK" />
