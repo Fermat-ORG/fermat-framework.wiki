@@ -1,3 +1,5 @@
+The following conventions were originated in link:https://github.com/bitDubai/bitDubai-system/blob/master/Coding%20guidelines.md[this draft].
+
 == Plug-in Databases
 
 The name must be a hash of the plug-in id.
