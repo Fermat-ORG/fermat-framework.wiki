@@ -1,35 +1,29 @@
 = Version Management Policies
 
-Pasos a seguir al momento de trabajar con los proyectos, subir cambios y generar el build:
+Steps to follow when we are working with projects, pushing changes and building the code:
 
-. Todos los archivos build.gradle poseen el número de versión en le cual se esta trabajando. Inicialmente a medida que cada modulo vaya pasando a jenkins, estos serán iniciados en 1.0.0.
+. Every build.gradle file has the current version number. As each module is migrated into Jenkins, it will be migrated with version number 1.0.0
+. With every new build in Jenkins, these steps are neccesary to modify the version:
+.. If it is a bug fix or a change in the code to existing functionality, only the last digit in the version number is increased. E.g, I realized a new validation is needed in a function, then I will increase the version number to 1.0.1, and so forth.
+.. If I'm adding or deleting methods or classes, then I increase the second digit. E.g, I'm including a new class for a task X, then I will increase it to 1.1.0
+.. If the change is a modification in the behaviour of the application, like a plugin that works for version 3 on Android, and we need it to work with version 5 and they are not compatible, then we will increase the first digit to 2.0.0. These kind of changes in the first digit of the version are agreed between the entire team because they suposse a big change in the app.
 
-. Una vez pasados a jenkins, se debe de hacer lo siguiente para poder modificar la nueva versión:
-.. Si es una corrección a un bugs o modificación a un código ya existente se cambia el último dígito de la versión. Ejemplo, descubrí que me faltó una validación dentro de una función, modifico a 1.0.1 y así sucesivamente.
-.. Si estoy agregando o eliminando clases o métodos, modifico el segundo dígito. Ejemplo, estoy agregando una nueva clase para X tarea, ejecuto un 1.1.0.
-.. Si es un cambio de comportamiento total, como por ejemplo un plugin que trabaja para la versión 3 de Android y necesitamos uno que trabaje con la versión 5 y no son compatibles, entonces subimos a 2.0.0. +
-Por lo general los cambios de versiones en el número mayor vienen dados por grandes cambios y por lo general son acordados entre el equipo.
+IMPORTANT: Once the version number is modified and Jenkins generated the new version, the code must be tagged in GIT. We can't have a release (jar) without the tag in GIT. 
 
-IMPORTANT: Una vez efectuado esto y habiendo jenkins generado la versión, el código en el GIT debe de ser tagueado. No puede haber un releaser (jar) sin su correspondiente tag en GIT.
+For example, If I modified a component from version 1.0.1 to 1.0.2, after I pushed the changes to GIT I must execute this:
 
-Ejemplo, modifique la versión del componente 1.0.1 a 1.0.2, luego de haber subido los cambios a GIT, debo de ejecutar esto:
+  git tag -a 1.0.2 -m 'Fixed a bug that I accidentally introduced because I worked until 5AM'
 
-Con este comando creo el tag:
+Then I will push the changes with the --tags parameters in order to upload the new code with the tag
 
-  git tag -a 1.0.2 -m 'Corregi un bugs porque me quede dormido ayer hasta las 5 AM'
+  git push --tags
 
-Una vez generado el tag, debe de ser subido de esta manera: 
-
-  git push --tags 
-
-Es importante notar que si hacemos un push sin el parámetro --tags no se subirá el tag creado al servidor.
-
-Si queremos listar los tag que tenemos locales, usamos 
+We can review the local tags using 
 
   git tags
 
-y si queremos listar los tags remotos: 
+And if we want to see them in the remote repository we use
 
   git ls-remote --tags
 
-Es importante que estemos pendientes de que cada vez que toquemos un proyecto debemos de hacer esto y notificarnos a través de email que se esta generando una nueva versión de X componente.
+It is important that we follow this instructions each time we push changes to the code. We also need to notify the entire team that we have uploaded a new version for the X component.
