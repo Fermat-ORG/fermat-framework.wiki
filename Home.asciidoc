@@ -9,6 +9,7 @@ In this page we will try to keep an organised index.
 
 link:https://github.com/bitDubai/bitDubai-system/wiki/Version-Management-Policies[Version Management Policies]
 
+link:https://github.com/bitDubai/bitDubai-system/wiki/Coding-Style-Conventions[Coding Style Conventions]
 == Building Related Articles
 
 link:https://github.com/bitDubai/bitDubai-system/wiki/Creating-Standalone-Jar-Using-Gradle[Creating Standalone Jar Using Gradle]
