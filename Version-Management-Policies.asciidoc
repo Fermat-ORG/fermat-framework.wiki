@@ -1,0 +1,35 @@
+= Version Management Policies
+
+Pasos a seguir al momento de trabajar con los proyectos, subir cambios y generar el build:
+
+. Todos los archivos build.gradle poseen el número de versión en le cual se esta trabajando. Inicialmente a medida que cada modulo vaya pasando a jenkins, estos serán iniciados en 1.0.0.
+
+. Una vez pasados a jenkins, se debe de hacer lo siguiente para poder modificar la nueva versión:
+.. Si es una corrección a un bugs o modificación a un código ya existente se cambia el último dígito de la versión. Ejemplo, descubrí que me faltó una validación dentro de una función, modifico a 1.0.1 y así sucesivamente.
+.. Si estoy agregando o eliminando clases o métodos, modifico el segundo dígito. Ejemplo, estoy agregando una nueva clase para X tarea, ejecuto un 1.1.0.
+.. Si es un cambio de comportamiento total, como por ejemplo un plugin que trabaja para la versión 3 de Android y necesitamos uno que trabaje con la versión 5 y no son compatibles, entonces subimos a 2.0.0. +
+Por lo general los cambios de versiones en el número mayor vienen dados por grandes cambios y por lo general son acordados entre el equipo.
+
+IMPORTANT: Una vez efectuado esto y habiendo jenkins generado la versión, el código en el GIT debe de ser tagueado. No puede haber un releaser (jar) sin su correspondiente tag en GIT.
+
+Ejemplo, modifique la versión del componente 1.0.1 a 1.0.2, luego de haber subido los cambios a GIT, debo de ejecutar esto:
+
+Con este comando creo el tag:
+
+  git tag -a 1.0.2 -m 'Corregi un bugs porque me quede dormido ayer hasta las 5 AM'
+
+Una vez generado el tag, debe de ser subido de esta manera: 
+
+  git push --tags 
+
+Es importante notar que si hacemos un push sin el parámetro --tags no se subirá el tag creado al servidor.
+
+Si queremos listar los tag que tenemos locales, usamos 
+
+  git tags
+
+y si queremos listar los tags remotos: 
+
+  git ls-remote --tags
+
+Es importante que estemos pendientes de que cada vez que toquemos un proyecto debemos de hacer esto y notificarnos a través de email que se esta generando una nueva versión de X componente.
