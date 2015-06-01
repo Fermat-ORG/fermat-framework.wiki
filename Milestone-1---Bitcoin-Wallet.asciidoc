@@ -59,3 +59,13 @@ Creo que te debería enviar la dirección de destino y el monto. Lo que probable
 Lo que hay que tener en cuenta es que cuando la capa de transacciones ejecuta uno de estos métodos va a registrar tras su terminación (exitosa) que se procesó la transacción. +
 Si el equipo falla luego de que hayas actualizando los datos del débito/crédito pero antes que la capa de transacciones registre el cambio, al reiniciar el equipo la capa de transacciones te va a volver a pedir que hagas la operación sobre la bóveda (la cuál ya hiciste antes que el equipo falle), por ende tendré que darte un ID cuando llame a los métodos de crédito y débito así lo guardas junto con el registro de las transacción. +
 De esta forma, si te llamo más de una vez por el mismo ID me debería llegar una excepción que diga que esa transacción ya fue procesada y así la capa de transacciones la marca como procesada y queda en sincronía con los datos que tiene el equipo. + 
+
+
+== DUDAS
+
+Aquí podemos anotar algunas dudas que vamos teniendo para consultarlas en las reuniones o responderlas directamente acá.
+
+=== Ezequiel
+
+* ¿Qué información mostrará la app sobre cada transacción del historial de transacciones? Esto necesitaría saberlo para saber qué datos almacenar en la wallet de más abajo
+* Cuando la capa de transacciones actualiza todos los datos debería informarlo a una capa de más arriba con algún evento para que lo refleje al usuario, ¿qué información necesitan que comunique arriba?
