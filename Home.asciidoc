@@ -7,7 +7,7 @@ In this page we will try to keep an organised index.
 
 == Important Conventions
 
-link:https://github.com/bitDubai/bitDubai-system/wiki/Version-Management-Policies[Version Management Policies]
+link:https://github.com/bitDubai/bitDubai-system/wiki/General-Instructions-to-Work-with-the-Code[General Instructions to Work with the Code]
 
 link:https://github.com/bitDubai/bitDubai-system/wiki/Coding-Style-Conventions[Coding Style Conventions]
 
