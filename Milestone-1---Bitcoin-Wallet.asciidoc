@@ -1,0 +1,61 @@
+= Milestone 1 - Bitcoin Wallet
+
+Objetivo: Implementar en el sistema una bitcoin wallet básica.
+
+== Basic wallet app
+
+La Basic Wallet app tendría esta funcionalidad principal.
+
+* Mostrar Balance Actual
+* Mostrar listado con las ultimas transacciones realizadas
+* Enviar bitcoins
+* Recibir bitcoins
+* Mostrar listado de contactos
+* Los montos estarán expresados en bitcoin, no tendrá opción de conversión. Se podrán sin embargo convertir en mBTC, donde lo único que se hace es dividir el monto en satoshis que es lo que el sistema maneja de otra manera.
+
+Al ingresar a la app se vera una primer pantalla con tres tabs 
+
+
+BALANCE::  mostrará el balance actual y el listado de las últimas transacciones.
+SEND:: mostrara el listado de contactos agregados como contactos (en el plugin de contactos de middleware), y permite enviar un pago a un contacto existente o crear una nuevo. Podrá ingresar la dirección de la wallet o escaner el código.
+RECEIVE:: Por ahora la vamos a mostrar el codigo QR para recepciones o enviamos nuestra direccion al porta papeles o hacer un share.
+
+NOTE: Dejaremos los requerimientos de pago para otra etapa.
+
+== Servicios requeridos de la capa de crypto por la capa de transacciones
+
+=== Transacciones entrantes
+
+* Transacciones: Se creó un concepto de "transacción", esto es algo que debo refinar pero en principio a nivel de la crypto network cada transacción se crea al llegar una transacción de la red crypto (actualmente bitcoin). Esta transacción se debería registrar en una especie de tabla. La idea es que al llegar una transacción completes algunos datos de esa tabla, inicialmente:
+* dirección de origen
+* dirección de destino
+* tipo de crypto (en este caso serán siempre bitcoins)
+* monto
+* seguramente un timestamp
+* un estado que te diga si la transacción ya fue tomada por otro módulo o no, inicialmente es "no".
+Luego, lanzarías un evento (ver más abajo este tema) y posteriormente un módulo de la capa de transacciones debería ir a buscar esa tabla. 
+
+Sobre los eventos:
+
+* En principio imagino que el evento identified se envía una sola vez. 
+* El evento received que avisa que una transacción lo deberías enviar cada cierto tiempo hasta que te avisen (debo definir si con un evento o con llamada directa pero imagino que será un evento) que la transacción ya es responsabilidad de otro módulo. Al recibir este aviso cambiarías en la tabla el estado de la transacción y marcarías que ya lo tomó otro módulo.
+* El confirmed debería enviarse una sola vez imagino (al menos creo que yo no manejo nada especial con este evento)
+* El reversed por ahora no lo consideramos según lo que vimos en la reunión de hoy.
+
+* Tenemos que coordinar un identificador para las transacciones, según tengo entendido las transacciones justamente tienen un identificador único en la red bitcoin así que en principio podría ser este. Hoy tenía la duda por el tema de colocar varias transacciones en una usando distintos UTXO pero lo dejaremos para después a ese tema parece.
+
+
+=== Transacciones salientes
+
+En principio no tengo comentarios sobre las transacciones salientes. +
+Creo que te debería enviar la dirección de destino y el monto. Lo que probablemente necesite es que me retornes el id de la transacción que uses
+
+
+=== Servicios de la bóveda
+
+* Para sincronizar la información requeriría un método de depósito al cual te pase el monto en bitcoins e imagino que te tendré que pasar otros datos, como el id de la transacción, direcciones de origen/destino, etc.
+* Lo mismo para el débito.
+
+Lo que hay que tener en cuenta es que cuando la capa de transacciones ejecuta uno de estos métodos va a registrar tras su terminación (exitosa) que se procesó la transacción. +
+Si el equipo falla luego de que hayas actualizando los datos del débito/crédito pero antes que la capa de transacciones registre el cambio, al reiniciar el equipo la capa de transacciones te va a volver a pedir que hagas la operación sobre la bóveda (la cuál ya hiciste antes que el equipo falle), por ende tendré que darte un ID cuando llame a los métodos de crédito y débito así lo guardas junto con el registro de las transacción. +
+De esta forma, si te llamo más de una vez por el mismo ID me debería llegar una excepción que diga que esa transacción ya fue procesada y así la capa de transacciones la marca como procesada y queda en sincronía con los datos que tiene el equipo. + 
