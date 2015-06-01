@@ -1,4 +1,4 @@
-= General Instructions to Work with the code
+= General Instructions to Work with the Code
 
 In this article we will describe the main steps to work with the code (clone, push, pull, build, test, etc.).
 
