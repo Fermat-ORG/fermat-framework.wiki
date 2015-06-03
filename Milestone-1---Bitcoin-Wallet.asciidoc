@@ -16,9 +16,19 @@ La Basic Wallet app tendría esta funcionalidad principal.
 Al ingresar a la app se vera una primer pantalla con tres tabs 
 
 
-BALANCE::  mostrará el balance actual y el listado de las últimas transacciones.
-SEND:: mostrara el listado de contactos agregados como contactos (en el plugin de contactos de middleware), y permite enviar un pago a un contacto existente o crear una nuevo. Podrá ingresar la dirección de la wallet o escaner el código.
+BALANCE::  mostrará el balance actual y el listado de las últimas transacciones. El usuario podrá ir escroleando las transacciones para ir buscando transacciones mas viejas.
+
+SEND:: permitirá digitar un monto y una dirección. El campo de la dirección permitirá que se pegue una del portapapeles o que se inserte una automáticamente como resultado de escanear un código QR.
+
+Adicional a esto mostrará el listado de contactos agregados como contactos (en el plugin de contactos de middleware), y permite enviar un pago a un contacto existente o crear una nuevo.
+
+Especificamente, tocando en un contacto, su dirección bitcoin se mueve al campo dirección y su nombre se completa automáticamente en el campo nombre. 
+
+Si se pega una direccion del portapapeles o se escanea con un código QR el usuario será requerido de completar el campo nombre. Cuando se somete el pago esta información debe crear automáticamente un contacto con el nombre y la dirección utulizada. Si el contacto llegara a existir con el mismo nombre, las dirección anterior como la nueva deben terminar asociadas al mismo contacto.
+ 
 RECEIVE:: Por ahora la vamos a mostrar el codigo QR para recepciones o enviamos nuestra direccion al porta papeles o hacer un share.
+
+La aplicación debe solicitar el nombre antes de mostrar el código, copiar la dirección al portapapeles o compartirla, de manera de crear automáticamente un contacto con este nombre (si es que no existe) y registrar la dirección entregada a nombre de esa extra user en el "crypto / user address book".
 
 NOTE: Dejaremos los requerimientos de pago para otra etapa.
 
