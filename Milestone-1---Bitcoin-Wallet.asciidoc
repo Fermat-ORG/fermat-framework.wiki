@@ -36,6 +36,9 @@ NOTE: Dejaremos los requerimientos de pago para otra etapa.
 
 === Transacciones entrantes
 
+EZEQUIEL, EL DETALLE DE LO QUE HAY QUE HACER EN EL PLUGIN BITCOIN / CRYPTO NETWORK YA ESTA DEFINIDO PORQUE ES LO MISMO QUE HACE WORLD / BLOCKCHAIN INFO QUE INCLUSO YA ESTÁ PROGRAMADO. HOY VAMOS A REUNIRNOS PARA HABLAR DE ESTO, EN LO POSIBLE CON RODRIGO Y LEON QUE ESTUVO INVOLUCRADO EN BLOCKCHAIN INFO. TAMBIEN NATALIA.
+
+
 * Transacciones: Se creó un concepto de "transacción", esto es algo que debo refinar pero en principio a nivel de la crypto network cada transacción se crea al llegar una transacción de la red crypto (actualmente bitcoin). Esta transacción se debería registrar en una especie de tabla. La idea es que al llegar una transacción completes algunos datos de esa tabla, inicialmente:
 * dirección de origen
 * dirección de destino
