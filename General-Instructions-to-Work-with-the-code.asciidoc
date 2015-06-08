@@ -16,6 +16,21 @@ Then use this comands:
   git submodule update
   git submodule foreach --recursive git checkout master
 
+== Updating the project from ther terminal - On Linux
+
+You can update a submodule as ussual. Just go to the submodule folder and excecute
+
+  git pull
+
+If you need to update the whole project (bitdubai-system and all the submodules), locate in the main repository folder (bitdubai-system) and type
+
+  git submodule foreach --recursive git pull
+
+== Push changes
+
+In general you will work with a set of submodules and not the whole project, so if you want to push your commits of one submodule just go to the submodule folder and type:
+
+  git push
 
 == Version Management Policies
 
@@ -39,7 +54,7 @@ Then I will push the changes with the --tags parameters in order to upload the n
 
 We can review the local tags using 
 
-  git tags
+  git tag
 
 And if we want to see them in the remote repository we use
 
