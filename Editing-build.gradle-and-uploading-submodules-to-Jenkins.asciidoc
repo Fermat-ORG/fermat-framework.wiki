@@ -1,0 +1,240 @@
+== How to edit the build.gradle files before uploading to Jenkins
+
+In this section we will explain the steps involved to configure the build.gradle file to add the checks to pass them before uploading the submodule to github. When we add a new submodule to the project, the first stepts to follow are in this guide. +
+You can see a team meeting talking about this subject link:https://www.youtube.com/watch?v=r5QpkiJQf1k[here].
+After this configuration the next step will be to upload the submodule to jenkins. +
+
+== Java projects
+
+Most of the projects are java projects (they don't use any android library), here we will explain how to configure this kind of projects. For android related projects there are some changes in the steps we describe.
+
+=== Initial file
+
+This is an example of a build.gradle file before the edition
+
+  apply plugin: 'java'
+  
+  sourceCompatibility = 1.7
+  version = '1.0'
+  
+  repositories {
+      mavenCentral()
+  }
+
+  dependencies {
+      compile project(':fermat-pip-api')
+      testCompile group: 'junit', name: 'junit', version: '4.11'
+  }
+
+=== Changes
+
+The build.gradle needs to start with this five plug-ins.
+
+  apply plugin: 'java'
+  apply plugin: 'maven'
+  apply plugin: 'findbugs'
+  apply plugin: 'checkstyle'
+  apply plugin: 'pmd'
+
+If you use eclipse you should also add this one.
+
+  apply plugin: 'eclipse'
+
+Then we need to edit the group and version lines, we must change the `A` for a correct name like `wallet`,`fermat.api`,`fermat.dmp`,`fernat.p2p`,`fermat.cry`, etc. depending on the plug-in location in the system.
+
+  group = "com.bitdubai.A"
+  sourceCompatibility = 1.7
+  version = '1.0.0'
+ 
+In this example we will use `fermat.cry`.
+
+The group will indicate the place where the objects generated will be stored. +
+With this configuration, in the link:https://repository-fermat.forge.cloudbees.com/release/[cloud repository] (you need user and password to see it) we will find a folder named "com", inside it one named "bitdubai" and finaly inside this we find folders like "wallet", "fermat". Inside of these ones folder like "api","dmp","p2p", etc. Inside of each folder we will find the list of every repository uploaded to jenkins, and inside this folder you will find a folder for each version, finally in this last folders we will find the objects generated. In particular we will find the jars we will reference from external projects. +
+By default, the name of the project is the one used to create the folders inside "wallet","api", etc. +
+When uploadng the project to jenkins for the first time, the version will be 1.0.0 +
+
+Next we add this two blocks
+
+  configurations {
+    deployerJars
+  }
+
+IMPORTANT: In the next block remember to write the name of your plug-in instead of PLUG-IN NAME. Example: 'fermat-pip-android-addon-os-android-database-system-bitdubai'. The implementation version number should be the same as the version number we wrote at the begining of the file.
+
+  jar {
+      manifest {
+          attributes 'Implementation-Title': 'PLUG-IN NAME',
+                     'Implementation-Version': '1.0.0'
+      }
+  }
+  
+Then we add a maven repository and credentials:
+
+  repositories {
+      mavenCentral ()
+      maven {
+	url "https://repository-fermat.forge.cloudbees.com/release/"
+	credentials {
+		username 'bitdubai.repo'
+		password 'bud@pestdcd16c'
+	}
+      }
+  }
+ 
+And some other blocks.
+ 
+  pmd {
+      toolVersion = '5.1.3'
+  }
+
+We now need to write this with the correct group and version instead:
+
+  dependencies {
+      compile 'com.bitdubai.fermat.api:fermat-pip-api:1.0.0'
+      deployerJars "org.apache.maven.wagon:wagon-webdav:1.0-beta-2"
+      testCompile group: 'junit', name: 'junit', version: '4.+'
+  }
+
+So, instead of the line `compile project(':fermat-pip-api')` we write `compile 'com.bitdubai.fermat.pip:fermat-pip-api:1.0.0'`. This is the location we configured before (group:submodule-name:version) in the build.gradle of fermat-pip-api submodule. +
+
+IMPORTANT: The "com.bitdubai.fermat.pip" group and 1.0.0 version may change (and probably have already changed by the time you read this text), you will probably need to write `compile 'com.bitdubai.fermat.pip:fermat-pip-api:CURRENT-VERSION-NUMBER'` instead of `compile 'com.bitdubai.fermat.pip:fermat-pip-api:1.0.0'`
+
+Then we add:
+
+  test {
+      systemProperties 'property': 'value'
+  }
+
+  uploadArchives {
+      repositories {
+          flatDir {
+              dirs 'repos'
+          }
+	  mavenDeployer {
+              configuration = configurations.deployerJars  
+              repository (url: "dav:https://repository-fermat.forge.cloudbees.com/release/") {
+                  authentication(userName: 'bitdubai.repo', password: 'bud@pestdcd16c')
+              }
+          }
+      }
+  }
+
+Change the output from xml to html, i.e change this
+
+  tasks.withType(FindBugs) {
+      reports {
+          xml.enabled = true
+          html.enabled = false
+      }
+  }
+
+so it looks like this
+
+  tasks.withType(FindBugs) {
+      reports {
+          xml.enabled = false
+          html.enabled = true
+      }
+  }
+
+Here we end the edition. The complete file will be:
+
+  apply plugin: 'java'
+  apply plugin: 'maven'
+  apply plugin: 'findbugs'
+  apply plugin: 'checkstyle'
+  apply plugin: 'pmd'
+  apply plugin: 'eclipse'
+  
+  group = "com.bitdubai.fermat.cry"
+  sourceCompatibility = 1.7
+  version = '1.0.0'
+  
+  configurations {
+    deployerJars
+  }
+  
+  jar {
+      manifest {
+          attributes 'Implementation-Title': 'fermat-cry-plugin-transaction-incoming-crypto',
+                     'Implementation-Version': '1.0.0'
+      }
+  }
+  
+  repositories {
+      mavenCentral ()
+      maven {
+          url "https://repository-fermat.forge.cloudbees.com/release/"
+          credentials {
+              username 'bitdubai.repo'
+              password 'bud@pestdcd16c'
+          }
+      }
+  }
+  
+  pmd {
+      toolVersion = '5.1.3'
+  }
+  
+  dependencies {
+        compile 'com.bitdubai.fermat.pip:fermat-pip-api:1.5.0'
+        deployerJars "org.apache.maven.wagon:wagon-webdav:1.0-beta-2"
+        testCompile group: 'junit', name: 'junit', version: '4.+'
+  }
+  
+  test {
+      systemProperties 'property': 'value'
+  }
+  
+  uploadArchives {
+      repositories {
+          flatDir {
+              dirs 'repos'
+          }
+          mavenDeployer {
+              configuration = configurations.deployerJars  
+              repository (url: "dav:https://repository-fermat.forge.cloudbees.com/release/") {
+                  authentication(userName: 'bitdubai.repo', password: 'bud@pestdcd16c')
+              }
+          }
+      }
+  }
+  
+  tasks.withType(FindBugs) {
+      reports {
+          xml.enabled = false
+          html.enabled = true
+      }
+  }
+
+When we end the editions we need to copy the config folder located in `fermat-pip-api` (link:https://github.com/bitDubai/fermat-pip-api/tree/master/config[this one]) and put it in the submodule we are configurating.
+Then execute
+  
+  $ gradle check
+
+And see the result. If it is successful we commit and push the changes and move to the next step - uploading the submodule to jenkins. If the build fails we need to correct the errors until the `gradle check` ends up in SUCCESS.
+
+== Subir las cosas a Jenkins
+
+Una vez configurado el gradle, hacemos push al repositorio, para subir la cosas entramos a 
+link:https://fermat.ci.cloudbees.com/?cloudbees.platform[]
+
+Nos logueamos con los siguientes datos:
+
+* email: raul_geomar_pena@yahoo.com
+* name: bitdubai.jenkins
+* password: bud@pestdcd16c
+
+Aquí seguimos estos simples pasos
+
+. Apretamos en `Nueva Tarea`
+. En `Nombre de la Tarea` ponemos el nombre del submódulo que estamos subiendo.
+. Seleccionamos `Copiar una Tarea existente` y en el cuadro `Copiar desde` colocamos cualquiera (todas son iguales), copiaremos `fermat-pip-api` en este ejemplo.
+. Apretamos `Ok`
+. Esto nos llevará a la página de configuración de la tarea, si por algún motivo no redirige a dicha página seguimos estos pasos
+.. Vamos a la página inicial y cliqueamos la tarea que creamos, la cual aparecerá en la pestaña All que se muestra en el centro de la página 
+.. Una vez en la página de la tarea apretamos en `Configurar`
+. Aquí modificamos adecuadamente los campos `Proyect Name` y `Description`
+. Después en el campo `Configurar el origen del código fuente` seleccionar `Git` y pegar la dirección del repositorio del submódulo que estamos subiendo. Por ejemplo: https://github.com/bitDubai/fermat-pip-android-addon-os-android-database-system-bitdubai.git
+. En Credenciales seleccionar bitDubai-Jenkins
+. Apretamos `Guardar` y terminamos
