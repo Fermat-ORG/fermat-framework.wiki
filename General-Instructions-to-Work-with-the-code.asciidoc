@@ -4,7 +4,7 @@ In this article we will describe the main steps to work with the code (clone, pu
 
 == Cloning the project
 
-=== On Linux 
+=== From terminal
 
 Open a terminal and locate the folder you want to download the project into. +
 Then use this comands:
@@ -16,7 +16,7 @@ Then use this comands:
   git submodule update
   git submodule foreach --recursive git checkout master
 
-== Updating the project from ther terminal - On Linux
+== Updating the project from the terminal 
 
 You can update a submodule as ussual. Just go to the submodule folder and excecute
 
@@ -25,8 +25,33 @@ You can update a submodule as ussual. Just go to the submodule folder and excecu
 If you need to update the whole project (bitdubai-system and all the submodules), locate in the main repository folder (bitdubai-system) and type
 
   git submodule foreach --recursive git pull
+  git pull
+
+If new submodules have been added you need to init them with
+
+  git submodule init [name of the submodule]
+
+NOTE: You don't need to create the folder before the submodule init.
+
+then move to the submodule folder and type
+
+  git submodule update
+  git checkout master
 
 == Push changes
+
+=== In a submodule you don't have push permission
+
+- Para hacer cambios en Fermat-Pip-Core por favor hacer un fork y someter un pull request.
+- Lo mismo si necesitan agregar algo en Fermat-Pip-Api, fork y pull request.
+- Si son cambios en Fermat-Pip-Api, enviarmelo por email (a Luis) y él lo evalúá y lo aplica con un refactoring de manera que todos los proyectos se sincronicen con el cambio y el push vaya sobre todas las dependencias.
+- Luis se encargará también de actualizar los build.gradle de los proyectos necesarios que usen una nueva version de fermat-pip-api cada vez que su versión avance.
+
+5- Si alguien quiere sugerirle un cambio a un plugin del cual consume 
+servicios, hagale un fork y pull request, para que su dueño lo revise y 
+lo mezcle.
+
+=== In your submodule
 
 In general you will work with a set of submodules and not the whole project, so if you want to push your commits of one submodule just go to the submodule folder and type:
 
