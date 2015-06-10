@@ -70,13 +70,15 @@ IMPORTANT: In the next block remember to write the name of your plug-in instead 
   
 Then we add a maven repository and credentials:
 
+IMPORTANT: Remember to edit the password.
+
   repositories {
       mavenCentral ()
       maven {
 	url "https://repository-fermat.forge.cloudbees.com/release/"
 	credentials {
 		username 'bitdubai.repo'
-		password 'bud@pestdcd16c'
+		password 'LA-QUE-PASÓ-RAUL-POR-MAIL'
 	}
       }
   }
@@ -105,6 +107,8 @@ Then we add:
       systemProperties 'property': 'value'
   }
 
+IMPORTANT: In the next block write the correct password.
+
   uploadArchives {
       repositories {
           flatDir {
@@ -113,7 +117,7 @@ Then we add:
 	  mavenDeployer {
               configuration = configurations.deployerJars  
               repository (url: "dav:https://repository-fermat.forge.cloudbees.com/release/") {
-                  authentication(userName: 'bitdubai.repo', password: 'bud@pestdcd16c')
+                  authentication(userName: 'bitdubai.repo', password: 'LA-QUE-PASÓ-RAUL-POR-MAIL')
               }
           }
       }
@@ -167,7 +171,7 @@ Here we end the edition. The complete file will be:
           url "https://repository-fermat.forge.cloudbees.com/release/"
           credentials {
               username 'bitdubai.repo'
-              password 'bud@pestdcd16c'
+              password 'LA-QUE-PASÓ-RAUL-POR-MAIL'
           }
       }
   }
@@ -194,7 +198,7 @@ Here we end the edition. The complete file will be:
           mavenDeployer {
               configuration = configurations.deployerJars  
               repository (url: "dav:https://repository-fermat.forge.cloudbees.com/release/") {
-                  authentication(userName: 'bitdubai.repo', password: 'bud@pestdcd16c')
+                  authentication(userName: 'bitdubai.repo', password: 'LA-QUE-PASÓ-RAUL-POR-MAIL')
               }
           }
       }
@@ -223,7 +227,7 @@ Nos logueamos con los siguientes datos:
 
 * email: raul_geomar_pena@yahoo.com
 * name: bitdubai.jenkins
-* password: bud@pestdcd16c
+* password: LA-QUE-PASÓ-RAUL-POR-MAIL
 
 Aquí seguimos estos simples pasos
 
