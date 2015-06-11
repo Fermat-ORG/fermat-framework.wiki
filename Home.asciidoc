@@ -5,7 +5,9 @@ This include coding conventions, testing tools suggestions, version control syst
 
 In this page we will try to keep an organised index.
 
-== Important Conventions
+== Important Procedures
+
+link:https://github.com/bitDubai/bitDubai-system/wiki/Current-way-to-update-fermat-pip-api[Steps to update Fermat-pip-api]
 
 link:https://github.com/bitDubai/bitDubai-system/wiki/Editing-build.gradle-and-uploading-submodules-to-Jenkins[Editar los build.gradle y subir los submódulos a jenkins]
 
