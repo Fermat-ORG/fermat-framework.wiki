@@ -42,14 +42,7 @@ then move to the submodule folder and type
 
 === In a submodule you don't have push permission
 
-- Para hacer cambios en Fermat-Pip-Core por favor hacer un fork y someter un pull request.
-- Lo mismo si necesitan agregar algo en Fermat-Pip-Api, fork y pull request.
-- Si son cambios en Fermat-Pip-Api, enviarmelo por email (a Luis) y él lo evalúá y lo aplica con un refactoring de manera que todos los proyectos se sincronicen con el cambio y el push vaya sobre todas las dependencias.
-- Luis se encargará también de actualizar los build.gradle de los proyectos necesarios que usen una nueva version de fermat-pip-api cada vez que su versión avance.
-
-5- Si alguien quiere sugerirle un cambio a un plugin del cual consume 
-servicios, hagale un fork y pull request, para que su dueño lo revise y 
-lo mezcle.
+Read link:https://github.com/bitDubai/bitDubai-system/wiki/Current-way-to-update-fermat-pip-api[Steps to update Fermat-pip-api]
 
 === In your submodule
 
