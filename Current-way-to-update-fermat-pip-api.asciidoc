@@ -1,0 +1,133 @@
+
+Enviado por Luis.
+
+TODO: Revisar y editar 
+
+== PROBLEMA:
+
+Cuando se modifica algo que ya esta en la API potencialmente se rompe la 
+compatibilidad en un sinnúmero de módulos, que por más que puedan seguir 
+apuntando a una versión anterior, la persona que lo mantiene se vería 
+obligada a actualizar cosas a mano. Esto es un problema grave si no 
+queremos pasarnos el día en tareas inútiles en vez de avanzar hacia los 
+milestones.
+
+Ejemplo del problema: El cambio del nombre de un item en un Enum en la 
+API implicaría renombrar a mano en todos los submodulos que lo usaban, 
+afectando a todos los dueños o gente que mantiene esos submódulos.
+
+
+== PROCEDIMIENTO:
+
+Todos los que trabajen con plugins y deseen agregar o modificar la API, 
+debieran hacer un fork de Fermat PIP API y cargar dicho fork en su IDE. 
+En general debieran hacer esto ya y siempre tener ese fork a mano y 
+actualizado.
+
+
+
+=== Caso 1
+
+Para:
+
+a) Agregar una Interfaz nueva. +
+b) Agregar una Excepcion nueva. +
+c) Agregar un Enum nuevo. +
+
+d) Agregar un metodo nuevo en una interfaz. (Aquí asumo que el sub 
+modulo que implementa la interfaz y por lo tanto debe implementar el 
+nuevo método es de propiedad de quien somete el cambio) +
+
+e) Agregar un item en un Enum. +
+
+g) Agregar una clase abstracta en la capa Definiciones, para ser 
+reutilizada a nivel de la plataforma entera. +
+
+h) Agregar un paquete nuevo. +
+
+Y en definitiva incorporar algo nuevo que no estaba antes y que por lo 
+tanto nadie lo tenía, el procedimiento es:
+
+HACERLO EN EL FORK PROPIO DE LA API Y SOMETER UN PULL REQUEST.
+
+En este caso voy a aumentar la version de la API, pero no de los 
+submodulos que consumen su servicio. No habrá cambios en los submódulos.
+
+
+=== Caso 2
+
+
+Para:
+
+a) Cambiar el Nombre de una Interfaz. +
+b) Cambiar el nombre de una excepcion. +
+c) Cambiar el nombre de un enum. +
+
+d) Cambiar el nombre de un item de un enum. +
+e) Cambiar el nombre de un metodo de una interfaz. +
+
+f) Cambiar el nombre de un paquete. +
+
+Y en definitiva, cambios de nombre de algun elemento que ya existe y que 
+poncialmente está nombrado así en muchos otros módulos, el procedimiento es: +
+
+ENVIARME UN EMAIL A MI CUENTA PERSONAL, INDICANDO EL NOMBRE ANTERIOR Y 
+EL NUEVO, PARA QUE YO HAGA EL REFACTORING +
+
+En este caso voy a aumentar la version de la API, y de los submodulos 
+que consumen su servicio afectados por el cambio. Habrá cambios en los 
+submódulos. +
+
+
+=== Caso 3
+
+
+Para:
+
+a) Cambiar el codigo en una clase excepcion +
+b) Cambiar el codigo en una clase enum +
+c) Cambiar el cofigo de una clase abstracta en Definiciones. +
+
+Y cualquier cambio de código que no modifique la nomenclatura, el 
+procedimiento es: +
+
+HACERLO EN EL FORK PROPIO DE LA API Y SOMETER UN PULL REQUEST. +
+
+En este caso voy a aumentar la version de la API, pero no de los 
+submodulos que consumen su servicio. No habrá cambios en los submódulos.
+
+
+=== Caso 4
+
+
+Para:
+
+a) Mover un paquete de un sitio a otro +
+b) Mover una interfaz +
+c) Mover una excepcion +
+d) Mover un Enum +
+e) Mover una clase abstracta en Definiciones +
+
+O cualquier otro tipo de acción similar que involucraría cambios en los 
+sub modulos que referencian estos objetos, el procedimiento es: +
+
+ENVIARME UN EMAIL A MI CUENTA PERSONAL, INDICANDO EL NOMBRE ANTERIOR Y 
+EL NUEVO, PARA QUE YO HAGA EL REFACTORING. TAMBIEN LA RAZON DE PORQUE 
+MOVERLO. +
+
+En este caso voy a aumentar la version de la API, y de los submodulos 
+que consumen su servicio afectados por el cambio. Habrá cambios en los 
+submódulos. + 
+
+
+=== Caso 5
+
+Para:
+
+a) Agregar un parametro nuevo a un metodo de a una interfaz +
+b) En general cambiar la firma en un metodo donde sea que esté. +
+
+HACERLO EN EL FORK PROPIO DE LA API Y SOMETER UN PULL REQUEST. +
+
+En este caso voy a aumentar la version de la API, pero no de los 
+submodulos que consumen su servicio. No habrá cambios en los submódulos. +
