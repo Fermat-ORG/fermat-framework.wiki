@@ -1,5 +1,6 @@
 To be documented
 1) Access to github with your account into the fermat-pip-api repository https://github.com/bitDubai/fermat-pip-api
+
 2)Click in the Fork button and select to fork it in your own repository
 
 3)in your machine with Linux, open the Files explorer and navigate to where you originally cloned the bitDubai-system repository. Go to View and select Show Hidden files.
