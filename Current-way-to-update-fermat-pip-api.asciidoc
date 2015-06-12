@@ -131,3 +131,8 @@ HACERLO EN EL FORK PROPIO DE LA API Y SOMETER UN PULL REQUEST. +
 
 En este caso voy a aumentar la version de la API, pero no de los 
 submodulos que consumen su servicio. No habrá cambios en los submódulos. +
+
+
+== Pasos para hacer el pull request
+
+Los encontramos link:https://github.com/bitDubai/bitDubai-system/wiki/Pull-Request-Steps[aquí]
