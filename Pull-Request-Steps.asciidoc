@@ -1,1 +1,26 @@
 To be documented
+1) Access to github with your account into the fermat-pip-api repository https://github.com/bitDubai/fermat-pip-api
+2)Click in the Fork button and select to fork it in your own repository
+
+3)in your machine with Linux, open the Files explorer and navigate to where you originally cloned the bitDubai-system repository. Go to View and select Show Hidden files.
+4)Locate the .git directory and inside this directory edit the config file.
+
+Near the end of the file change the line that point the fermat-pip-api repository from BitDubai to your own repository. For example:
+	from url = https://github.com/bitdubai/fermat-pip-api
+to
+	from url = https://github.com/acostarodrigo/fermat-pip-api
+
+5) Repete this same process with the config file located in bitDubai-system/.git/fermat-pip-api/modules/configure
+
+6) delete the folder bitDubai-System/fermat-pip-api since this is the code cloned from the bitDubai repository and now we are going to download the forked version from our own repository.
+
+7) from the root of the repository at bitDubai-system execute git submodule update, to download again the fermat-pip-api, but now from the forked version
+
+8) with your IDE make your needed changes and don't forget to increase the version number in the gradle file.
+
+9) once you finished your changes and executed the gradle check command to verify nothing got wroken, commit and push the changes. They will be uploaded to the forked repository.
+
+10) once the push completes, navigate to your repository and locate the fermat-pip-api folder. Click on the Pull Request button and complete the description of what the changes where.
+
+11) Luis then will review the changes and merged them with the bitDubai repository.
+
