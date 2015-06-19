@@ -1,0 +1,7 @@
+List of things to review/correct
+
+== Event Manager
+
+* In the file: fermat/PIP/addon/platform_service/fermat-pip-addon-platform-service-event-manager-bitdubai/src/main/java/com/bitdubai/fermat_pip_addon/layer/platform_service/event_manager/developer/bitdubai/version_1/EventManagerPlatformServiceAddonRoot.java
+
+The method getNewEvent should throw an exception at the end instead of returning null.
