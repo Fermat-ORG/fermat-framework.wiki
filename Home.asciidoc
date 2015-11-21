@@ -1,4 +1,12 @@
-Welcome to the bitDubai-system wiki!
+
+## This WIKI is outdated. Please refer to the READ ME Guides at the root of the repo.
+
+
+
+Notes to Gustavo: From here you have to take what is still valid and move it to the appropriate place.
+
+
+
 
 Here you will find information related to the development methodology followed in this project. +
 This include coding conventions, testing tools suggestions, version control system guides, etc.
