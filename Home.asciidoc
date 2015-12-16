@@ -2,4 +2,4 @@
 ## This WIKI is NOT USED for Documentation.
 Please refer instead to the READ.ME Guides at the root of the repo (link below)
 
-https://github.com/bitDubai/fermat/blob/master/README.md[Fermat Documentation Intro]
+https://github.com/bitDubai/fermat/blob/master/README.md[Fermat Documentation Intro (READ.ME)]
