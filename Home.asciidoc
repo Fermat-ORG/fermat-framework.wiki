@@ -1,32 +1,5 @@
 
-## This WIKI is outdated. Please refer to the READ ME Guides at the root of the repo.
+## This WIKI is NOT USED for Documentation.
+Please refer instead to the READ ME Guides at the root of the repo.
 
-
-
-Notes to Gustavo: From here you have to take what is still valid and move it to the appropriate place.
-
-
-
-
-Here you will find information related to the development methodology followed in this project. +
-This include coding conventions, testing tools suggestions, version control system guides, etc.
-
-In this page we will try to keep an organised index.
-
-== Important Procedures
-
-link:https://github.com/bitDubai/bitDubai-system/wiki/Current-way-to-update-fermat-pip-api[Steps to update Fermat-pip-api]
-
-link:https://github.com/bitDubai/bitDubai-system/wiki/Editing-build.gradle-and-uploading-submodules-to-Jenkins[Editar los build.gradle y subir los submódulos a jenkins]
-
-link:https://github.com/bitDubai/bitDubai-system/wiki/General-Instructions-to-Work-with-the-Code[General Instructions to Work with the Code]
-
-link:https://github.com/bitDubai/bitDubai-system/wiki/Coding-Style-Conventions[Coding Style Conventions]
-
-== Building Related Articles
-
-link:https://github.com/bitDubai/bitDubai-system/wiki/Creating-Standalone-Jar-Using-Gradle[Creating Standalone Jar Using Gradle]
-
-== Testing Related Articles
-
-link:https://github.com/bitDubai/bitDubai-system/wiki/Habilitando-jUnit-4-en-Android-Developer-Studio[Habilitando jUnit 4 en Android Developer Studio]
+https://github.com/bitDubai/fermat/blob/master/README.md[Fermat Documentation]
